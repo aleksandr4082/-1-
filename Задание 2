@@ -1,0 +1,46 @@
+Пример REST API- запроса
+GET /partners HTTP/1.1
+Host: api.petruzhazelenaya.ru
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Accept: application/json
+
+Пример ответа сервера в формате JSON
+{
+  "status": "success",
+  "data": [
+    {
+      "id": 1,
+      "name": "Магазин №1",
+      "description": "Лучшие продукты прямо у вас дома.",
+      "logo_url": "https://cdn.petruzhazelenaya.ru/logos/mag1.png",
+      "link": "https://partner.magazin1.ru",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Магазин №2",
+      "description": "Экологичные товары и свежие овощи.",
+      "logo_url": "https://cdn.petruzhazelenaya.ru/logos/mag2.png",
+      "link": "https://partner.magazin2.ru",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "Магазин №3",
+      "description": "Доставка на следующий день.",
+      "logo_url": "https://cdn.petruzhazelenaya.ru/logos/mag3.png",
+      "link": "https://partner.magazin3.ru",
+      "active": false
+    }
+  ]
+}
+
+status: статус ответа (успех/ошибка).
+data: массив объектов — каждый объект соответствует одному партнеру.
+В каждом объекте:
+id: уникальный идентификатор магазина.
+name: название магазина.
+description: описание магазина.
+logo_url: URL логотипа для отображения.
+link: URL внешнего сайта, на который пользователь переходит при клике.
+active: статус активности магазина (может использоваться для скрытия неактивных).
